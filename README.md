@@ -502,3 +502,121 @@ The strongest part of the project is the product thinking: the platform does not
 This repository contains the DevBridge complete MVP foundation and product documentation. Some integrations and ranking intelligence are intentionally designed as extension points so they can be implemented, tested, and evaluated independently.
 
 Built by [Kasipathi Tripurana](https://github.com/Kasi1201).
+
+
+---
+
+## Visual design system
+
+DevBridge uses a premium product interface direction built around depth, clarity, and evidence.
+
+### Glassmorphism language
+
+The dashboard can use translucent panels with:
+
+- layered dark gradients;
+- `backdrop-filter: blur(...)`;
+- low-opacity borders;
+- soft cyan, violet, and emerald accent glows;
+- high-contrast typography;
+- clear separation between primary action and supporting evidence.
+
+Glass surfaces are useful here because the product has many information layers: candidate identity, ranking signals, evidence, project requirements, and actions. The visual depth helps users understand which information is a container, which is a signal, and which is an action.
+
+### 3D interface principles
+
+3D effects should support comprehension rather than become decoration:
+
+- ranking cards can lift subtly on hover;
+- evidence chips can use depth to indicate verification;
+- project cards can respond to pointer position with a restrained perspective tilt;
+- score rings can use layered gradients and progress depth;
+- empty states can use lightweight spatial illustrations;
+- modal panels can enter with a short scale-and-fade transition;
+- the most important action should always remain visually stable and accessible.
+
+Recommended motion constraints:
+
+- keep transitions between 150ms and 350ms;
+- respect `prefers-reduced-motion`;
+- never hide essential content behind animation;
+- avoid continuous motion on dense data tables;
+- use color and depth consistently across states.
+
+### Candidate comparison wireframe
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│ Project: AI Recovery Dashboard              [Edit requirements]│
+├───────────────────────┬──────────────────────────────────────┤
+│ Ranked candidates     │ Selected candidate                   │
+│                       │                                      │
+│ 01  A. Kumar  91      │ 91 Overall Match                     │
+│     Skill 94  Evidence 88│ Strong TypeScript + AI evidence   │
+│                       │                                      │
+│ 02  S. Rao    87      │ Skill fit       ██████████ 94         │
+│     Skill 90  Evidence 82│ Evidence        █████████  88       │
+│                       │ Availability    ████████   80         │
+│ 03  M. Das    84      │ Collaboration  █████████  86          │
+│                       │                                      │
+│                       │ [View evidence] [Message] [Shortlist] │
+└───────────────────────┴──────────────────────────────────────┘
+```
+
+This layout keeps the ranking list, explanation, evidence, and next action visible in one decision surface.
+
+### Design tokens
+
+| Token | Direction |
+|---|---|
+| Background | Deep navy/charcoal gradient |
+| Primary accent | Electric cyan for trust and action |
+| Secondary accent | Violet for intelligence and discovery |
+| Success | Emerald for verified evidence and progress |
+| Warning | Amber for gaps, review, or incomplete evidence |
+| Surface | Translucent dark glass with subtle border |
+| Radius | 16–28px for cards, 999px for pills |
+| Shadow | Soft layered shadow plus accent glow |
+| Motion | Short, purposeful, reduced-motion aware |
+
+---
+
+## Ranking and interface relationship
+
+The visual system mirrors the recommendation system:
+
+```mermaid
+flowchart LR
+    A[Project requirements] --> B[Candidate filters]
+    B --> C[Skill fit]
+    B --> D[Evidence strength]
+    B --> E[Availability fit]
+    B --> F[Interest alignment]
+    B --> G[Collaboration fit]
+    B --> H[Growth value]
+    C --> I[Explainable ranking card]
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I --> J[Evidence panel]
+    I --> K[Reviewer action]
+```
+
+The design goal is to make the ranking visible as a set of understandable signals. A user should feel that the interface is revealing reasoning—not hiding a decision behind a glossy number.
+
+## Frontend quality bar
+
+A polished DevBridge release should be judged on:
+
+- visual hierarchy before visual effects;
+- responsive behavior on laptop, tablet, and mobile;
+- keyboard navigation and focus states;
+- readable contrast on translucent surfaces;
+- predictable loading and error states;
+- accessible labels for ranking and evidence;
+- motion that improves orientation;
+- consistent spacing, radii, shadows, and color semantics.
+
+The result should feel premium because it is coherent and useful, not because it contains the maximum number of effects.
